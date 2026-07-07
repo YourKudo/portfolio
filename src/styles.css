@@ -1,0 +1,181 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@400,500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hero theme tokens — tweak these to recolor the playground hero. */
+:root {
+  --hero-bg-1: #13131c;
+  --hero-bg-2: #0a0a0f;
+  --hero-text: #f5f5f7;
+  --hero-muted: #8a8a95;
+  --hero-accent-1: #8b7cf6; /* purple — "play" */
+  --hero-accent-2: #3b82f6; /* blue — "ground" */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(8, 145, 178, 0.12), transparent 18%),
+    linear-gradient(180deg, #07090d 0%, #0c1118 100%);
+  color: #f5f7fb;
+  font-family: "Satoshi", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    cursor: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(183, 121, 81, 0.18);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes photoDrift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes aboutCarousel {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatChip {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatHero {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-photo-drift {
+  animation: photoDrift 42s linear infinite;
+}
+
+.animate-float-chip {
+  animation: floatChip 6s ease-in-out infinite;
+}
+
+.animate-about-carousel {
+  animation: aboutCarousel 30s linear infinite;
+}
+
+/* Hero — gentle continuous bob for the floating cards. Per-card duration and
+   delay are set inline so each card drifts out of sync. */
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-card {
+  animation: floatCard 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero — highlighter underline draws in left -> right. fill-mode both keeps it
+   hidden during the delay and full afterwards (and full when motion is off). */
+@keyframes drawUnderline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-draw-underline {
+  transform-origin: left center;
+  animation: drawUnderline 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: respect reduced-motion globally — pause floats/marquees and
+   reveal animated-in elements at their final state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,72 @@
+<svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <!-- Background panel (keeps the light diagram readable on the dark page) -->
+  <rect x="0" y="0" width="960" height="320" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="600" fill="#18181b">CRNN Architecture</text>
+  <text x="480" y="54" text-anchor="middle" font-size="13" fill="#71717a">CNN feature extractor → Bidirectional LSTM → CTC decoder</text>
+
+  <!-- Tensor shape annotations between boxes -->
+  <text x="200" y="100" text-anchor="middle" font-size="10" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(B, 1, 32, 128)</text>
+  <text x="380" y="100" text-anchor="middle" font-size="10" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(B, 32, 512)</text>
+  <text x="560" y="100" text-anchor="middle" font-size="10" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(B, 32, 512)</text>
+  <text x="740" y="100" text-anchor="middle" font-size="10" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(B, 32, 39)</text>
+
+  <!-- Box 1: Input -->
+  <rect x="40" y="120" width="140" height="92" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="110" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#18181b">Input Image</text>
+  <text x="110" y="172" text-anchor="middle" font-size="11" fill="#52525b">grayscale</text>
+  <text x="110" y="190" text-anchor="middle" font-size="11" fill="#52525b">32 × 128 px</text>
+  <text x="110" y="238" text-anchor="middle" font-size="10" fill="#a1a1aa">normalized</text>
+
+  <!-- Arrow 1 -->
+  <line x1="184" y1="166" x2="216" y2="166" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 2: CNN -->
+  <rect x="220" y="120" width="140" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="290" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#18181b">CNN Backbone</text>
+  <text x="290" y="172" text-anchor="middle" font-size="11" fill="#52525b">ResNet-18 (modified)</text>
+  <text x="290" y="190" text-anchor="middle" font-size="11" fill="#52525b">asymmetric strides</text>
+  <text x="290" y="238" text-anchor="middle" font-size="10" fill="#a1a1aa">extract features</text>
+
+  <!-- Arrow 2 -->
+  <line x1="364" y1="166" x2="396" y2="166" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 3: BiLSTM -->
+  <rect x="400" y="120" width="140" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="470" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#18181b">BiLSTM</text>
+  <text x="470" y="172" text-anchor="middle" font-size="11" fill="#52525b">2 layers</text>
+  <text x="470" y="190" text-anchor="middle" font-size="11" fill="#52525b">hidden 256 × 2 dirs</text>
+  <text x="470" y="238" text-anchor="middle" font-size="10" fill="#a1a1aa">add context</text>
+
+  <!-- Arrow 3 -->
+  <line x1="544" y1="166" x2="576" y2="166" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 4: Linear -->
+  <rect x="580" y="120" width="140" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="650" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#18181b">Linear + Softmax</text>
+  <text x="650" y="172" text-anchor="middle" font-size="11" fill="#52525b">512 → 39 classes</text>
+  <text x="650" y="190" text-anchor="middle" font-size="11" fill="#52525b">per time-step</text>
+  <text x="650" y="238" text-anchor="middle" font-size="10" fill="#a1a1aa">classify</text>
+
+  <!-- Arrow 4 -->
+  <line x1="724" y1="166" x2="756" y2="166" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 5: CTC -->
+  <rect x="760" y="120" width="160" height="92" rx="10" fill="#6366f1" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="840" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="white">CTC Decode</text>
+  <text x="840" y="172" text-anchor="middle" font-size="11" fill="#e0e7ff">greedy</text>
+  <text x="840" y="190" text-anchor="middle" font-size="11" fill="#e0e7ff">collapse + strip blanks</text>
+  <text x="840" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">"BU522X"</text>
+
+  <!-- Footer note -->
+  <text x="480" y="290" text-anchor="middle" font-size="11" fill="#a1a1aa" font-style="italic">
+    Trained with CTC loss — the model learns the alignment between time-steps and characters automatically.
+  </text>
+</svg>
